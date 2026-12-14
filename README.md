@@ -10,31 +10,15 @@ La documentación va de lo más general a lo más concreto.
 
 ## Índice
 
-1. [Los paradigmas de programación](#1-los-paradigmas-de-programación)
-2. [La programación lógica](#2-la-programación-lógica)
-3. [Los algoritmos heurísticos](#3-los-algoritmos-heurísticos)
-4. [El problema de la mochila](#4-el-problema-de-la-mochila)
-5. [Estructura del proyecto](#5-estructura-del-proyecto)
-6. [El código, de arriba abajo](#6-el-código-de-arriba-abajo)
-7. [Cómo lo ejecuta Prolog por dentro](#7-cómo-lo-ejecuta-prolog-por-dentro)
-8. [Cómo ejecutar el programa](#8-cómo-ejecutar-el-programa)
-9. [Un ejemplo real: la máquina expendedora](#9-un-ejemplo-real-la-máquina-expendedora)
-10. [Comparación y conclusiones](#10-comparación-y-conclusiones)
+1. [La programación lógica](#1-la-programación-lógica)
+2. [Los algoritmos heurísticos](#2-los-algoritmos-heurísticos)
+3. [El problema de la mochila](#3-el-problema-de-la-mochila)
+4. [Estructura de la actividad](#4-estructura-de-la-actividad)
+5. [El código, de arriba abajo](#5-el-código-de-arriba-abajo)
+6. [Cómo lo ejecuta Prolog por dentro](#6-cómo-lo-ejecuta-prolog-por-dentro)
+7. [Un ejemplo real: la máquina expendedora](#7-un-ejemplo-real-la-máquina-expendedora)
 
-## 1. Los paradigmas de programación
-
-Un **paradigma** es una forma de pensar y organizar un programa.
-
-| Paradigma | Idea principal | Lenguaje de ejemplo |
-|---|---|---|
-| Imperativo | Dar órdenes paso a paso | C |
-| Orientado a objetos | Agrupar datos y acciones en objetos | Java |
-| Funcional | Combinar funciones | Haskell |
-| **Lógico** | Declarar hechos y reglas, y preguntar | **Prolog** |
-
-La gran diferencia está en esto: en la programación imperativa se explica **cómo** obtener el resultado; en la lógica se describe **qué** se cumple y el lenguaje busca la respuesta.
-
-## 2. La programación lógica
+## 1. La programación lógica
 
 Un programa en Prolog es una **base de conocimiento** formada por tres cosas:
 
@@ -59,15 +43,15 @@ cabe(Nombre, Libre) :- objeto(Nombre, Peso, _), Peso =< Libre.
 
 Las palabras que empiezan por mayúscula (`Peso`) son **variables**; las que empiezan por minúscula (`a`) son **constantes**.
 
-## 3. Los algoritmos heurísticos
+## 2. Los algoritmos heurísticos
 
 Una **heurística** es una regla práctica que encuentra una solución **aproximada** en un tiempo razonable. No garantiza que sea la mejor.
 
 Se usan cuando revisar todas las posibilidades es demasiado lento.
 
-En este proyecto se usa una heurística **voraz** (*greedy*): en cada paso se elige la opción que parece mejor en ese momento y no se vuelve atrás.
+En esta actividad se usa una heurística **voraz** (*greedy*): en cada paso se elige la opción que parece mejor en ese momento y no se vuelve atrás.
 
-## 4. El problema de la mochila
+## 3. El problema de la mochila
 
 Hay una mochila que aguanta un peso máximo y varios objetos, cada uno con un peso y un valor. Cada objeto se coge entero o no se coge. Se busca el **mayor valor posible** sin pasarse de peso.
 
@@ -81,7 +65,7 @@ Con capacidad **10**:
 
 La regla voraz es: **coger primero el objeto con mejor relación valor/peso**.
 
-## 5. Estructura del proyecto
+## 4. Estructura de la actividad
 
 ```text
 .
@@ -100,7 +84,7 @@ La regla voraz es: **coger primero el objeto con mejor relación valor/peso**.
         └── objetos.pl          hechos del problema
 ```
 
-## 6. El código, de arriba abajo
+## 5. El código, de arriba abajo
 
 ### Nivel 1: el programa principal (`src/main.pl`)
 
@@ -211,7 +195,7 @@ objeto(b, 5, 20).
 objeto(c, 5, 20).
 ```
 
-## 7. Cómo lo ejecuta Prolog por dentro
+## 6. Cómo lo ejecuta Prolog por dentro
 
 Prolog responde a una consulta usando dos mecanismos:
 
@@ -230,38 +214,7 @@ Resultado: `[a]`, con valor **30**.
 
 La fuerza bruta encuentra `[b, c]`, que pesa 10 y vale **40**. La heurística se equivoca porque coge `a` al principio y ya no puede rectificar.
 
-## 8. Cómo ejecutar el programa
-
-Hace falta [SWI-Prolog](https://www.swi-prolog.org). Desde la carpeta del proyecto:
-
-```bash
-swipl src/main.pl
-```
-
-Y dentro de Prolog:
-
-```prolog
-?- demo.
-```
-
-Salida esperada:
-
-```text
-Capacidad de la mochila: 10
-Heurística voraz: [a], valor 30
-Solución óptima:  [b,c], valor 40
-La heurística alcanza el 75.0% del óptimo.
-```
-
-Otras consultas:
-
-```prolog
-?- comparar(11).            % aquí la heurística sí alcanza el óptimo
-?- voraz(5, M, V).          % solo la heurística
-?- ordenar_por_ratio(L).    % ver el orden en que elige
-```
-
-## 9. Un ejemplo real: la máquina expendedora
+## 7. Un ejemplo real: la máquina expendedora
 
 Cuando compramos en una máquina expendedora y sobra dinero, hay que devolver el cambio con pocas monedas. La forma habitual es la misma que usa mucha gente al dar el cambio en una tienda: **empezar por la moneda más grande que quepa** y repetir. Es una heurística voraz.
 
@@ -293,22 +246,3 @@ Con las monedas de euro, y habiendo monedas suficientes, este método da el meno
 
 Otro ejemplo conocido es el **antivirus**: muchos incluyen un "análisis heurístico", que señala archivos sospechosos por su comportamiento o sus características aunque no estén en la lista de virus conocidos. Puede equivocarse, pero detecta amenazas nuevas.
 
-## 10. Comparación y conclusiones
-
-Con `n` objetos:
-
-| | Heurística voraz | Fuerza bruta |
-|---|---|---|
-| Qué hace | Ordena y recorre una vez | Prueba las 2ⁿ combinaciones |
-| Coste aproximado | O(n log n) | O(n · 2ⁿ) |
-| ¿Solución óptima? | No siempre | Siempre |
-| Con muchos objetos | Sigue siendo rápida | Deja de ser viable |
-
-Con 3 objetos hay 8 combinaciones; con 30 objetos hay más de mil millones.
-
-**Conclusiones:**
-
-- La programación lógica permite expresar el problema con muy poco código, casi como se describe en palabras.
-- La vuelta atrás facilita probar todas las combinaciones.
-- La heurística voraz es rápida y sencilla, pero en este ejemplo solo logra el 75 % del mejor resultado.
-- Elegir entre un método y otro depende de si importa más la rapidez o la exactitud.
