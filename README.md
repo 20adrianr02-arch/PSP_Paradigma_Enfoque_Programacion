@@ -6,7 +6,7 @@ Actividad sobre paradigmas de programación.
 - **Enfoque elegido:** algoritmos heurísticos.
 - **Problema de ejemplo:** el problema de la mochila.
 
-La documentación va de lo más general a lo más concreto.
+La documentación va de lo más general a lo más concreto, empezando por la teoría y terminando en el código.
 
 ## Índice
 
